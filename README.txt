@@ -1,35 +1,21 @@
-ABES Attendance Tracker v4.0.0 (Final)
-Developed by Rajnish Kumar
-B.Tech CSE (Data Science), ABES Engineering College
+ABES Attendance Tracker v5.2.0
+Developed by Rajnish Kumar, B.Tech CSE (Data Science), ABES Engineering College
 
-FEATURES
-- Reads attendance from the student's own logged-in ABES ERP Attendance page.
-- Overall Present / Absent / Total summary.
-- Subject-wise attendance percentage.
-- 75% target calculator: classes to attend or classes that can be missed.
-- Date-wise attendance history when available from ERP.
-- Last synced attendance remains available locally in the browser.
-- Multi-student friendly: each installation reads only the currently logged-in student's ERP session.
-- Does NOT store the student's ERP password or OTP.
-
-INSTALL
+INSTALL / UPDATE
 1. Extract this ZIP to a permanent folder.
-2. Open chrome://extensions in Chrome/Brave.
-3. Enable Developer mode.
-4. Click Load unpacked.
-5. Select this extracted folder (the folder containing manifest.json).
-6. Pin ABES Attendance Tracker from the Extensions menu.
+2. Go to chrome://extensions or brave://extensions and turn on Developer mode.
+3. Click Load unpacked and choose the folder containing manifest.json.
+4. If upgrading a previously unpacked extension, replace its folder files and click Reload.
+5. Log in to ABES ERP normally, open My Attendance and click Sync Now.
 
-USE
-1. Log in to ABES ERP normally.
-2. Open My Attendance:
-   https://erp.abes.ac.in/ERP/Dashboard/Student/Attendance/Default.aspx
-3. Open the extension and click Sync Now.
-4. The latest attendance will be saved locally and can be viewed from the extension.
-5. If the ERP session expires, log in to ERP again before the next sync.
+WHAT'S NEW
+- HCL Tech. and non-standard course codes.
+- Official ERP attendance and lecture percentage are shown separately.
+- Correct aggregate counts, including zero present or absent values.
+- Attendance target planning and subject history (when provided by ERP).
+- Warnings for missing history or unmatched table totals.
 
 PRIVACY
-ERP credentials and OTP are not collected or stored by this extension. Attendance data is stored using Chrome local extension storage on the user's own browser.
+ERP credentials and OTP are not collected or stored by this extension. Cached attendance is stored locally using Chrome extension storage. Use Clear saved attendance to delete it.
 
-NOTE
-This is an independent student project and is not an official ABES Engineering College application.
+This is an independent student project, not an official ABES Engineering College application.

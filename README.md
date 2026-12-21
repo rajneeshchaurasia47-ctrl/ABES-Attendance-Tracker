@@ -1,75 +1,54 @@
 # ABES Attendance Tracker
 
-A lightweight Chrome/Brave extension for **ABES Engineering College students** to sync and understand attendance from their own logged-in ABES ERP session.
+A lightweight Chrome/Brave extension for ABES Engineering College students. It reads attendance from the student's own logged-in ERP session. This is an independent student project by **Rajnish Kumar**, B.Tech CSE (Data Science), ABES Engineering College.
 
-**Current stable version:** v5.1.0  
-**Developed by:** Rajnish Kumar — B.Tech CSE (Data Science), ABES Engineering College
+## Version 5.2.0
 
-## Features
+- Supports regular course codes and non-standard codes (including HCL Tech.).
+- Separately displays the official ERP overall percentage and the lecture-count percentage (present / total × 100).
+- Shows subject-wise and aggregate present, absent, total, and attendance percentages, including zero counts.
+- Calculates the minimum future classes to attend to reach 75%, or the maximum classes that can be missed while staying at or above 75%.
+- Shows date-wise history when the ERP provides it, preserving multiple lectures on the same date.
+- Reports when parsed counts do not reconcile with the ERP total or when history is unavailable.
+- Saves only the latest synced attendance locally. The user can clear it at any time.
 
-- Syncs attendance from the student's currently logged-in ABES ERP session.
-- Shows the **official ERP overall attendance percentage**.
-- Subject-wise **Present, Absent, Total and attendance %**.
-- 75% target calculator: tells you how many upcoming classes to attend.
-- Shows how many classes can be missed while remaining at or above 75%.
-- Date-wise attendance history.
-- Supports **multiple lectures on the same date** and preserves ERP's lecture count.
-- Saves the latest synced attendance locally for offline viewing.
-- Works separately for each student's own browser/ERP session.
-- Includes a one-click option to clear locally saved attendance.
+## Install the extension
 
-## Installation
+1. [Download the v5.2.0 installation ZIP](https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/raw/refs/heads/main/downloads/ABES-Attendance-Tracker-v5.2.0.zip).
+2. Extract the ZIP to a permanent folder.
+3. Open `chrome://extensions` (or `brave://extensions`).
+4. Enable Developer mode and click **Load unpacked**.
+5. Select the extracted folder that directly contains `manifest.json`. For upgrades, replace the files in your existing extension folder and click **Reload** on its Extensions card.
+6. Pin the extension and log in to ABES ERP using the normal college portal.
+7. Open My Attendance, select your semester, open the extension and click **Sync Now**.
 
-1. Open the **Latest Release**: https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/releases/latest
-2. Download `ABES-Attendance-Tracker-v5.1.0.zip`.
-3. Extract the ZIP to a permanent folder.
-4. Open `chrome://extensions` in Chrome/Brave.
-5. Turn on **Developer mode**.
-6. Click **Load unpacked**.
-7. Select the extracted folder that directly contains `manifest.json`.
-8. Pin **ABES Attendance Tracker** from the Extensions menu.
+A fresh sync is needed after updating to include courses previously omitted.
 
-## How to use
+## Interactive demo
 
-1. Log in to ABES ERP normally.
-2. Open **My Attendance** in ERP.
-3. Open the extension and click **Sync Now**.
-4. Your latest attendance is saved locally and remains viewable until the next sync or until you clear it.
-5. If the ERP session expires, log in to ERP again before syncing.
+The repository also includes a standalone user interface demo (`index.html`, `demo.js`). It uses fictional records, does not contact ERP, and allows you to simulate attending or missing a class. Open the page locally or on GitHub Pages when enabled. The real extension is installed separately.
 
-## How the 75% calculator works
+## Development and verification
 
-For each subject, the extension uses the ERP's **Present** and **Total lecture** counts. If attendance is below 75%, it calculates the minimum consecutive classes required to reach 75%. If attendance is already at least 75%, it calculates how many upcoming classes can be missed while staying at or above 75%.
+No third-party dependencies or backend service are required. The popup uses HTML, CSS, JavaScript and Chrome Manifest V3 APIs. The ERP parser identifies the attendance table by headers, falls back to known row structure where necessary, and preserves visible ERP counts.
 
-Date-wise history entries are not treated as lecture totals: one ERP history entry/date may represent multiple lectures.
+```sh
+node --test tests/*.test.js
+```
 
-## Privacy & security
+The tests cover standard and non-standard codes, zero lecture counts, duplicate and malformed rows, unavailable history, reconciliation with ERP totals and the 75% calculator across 11,475 combinations of valid counts. Live results still depend on the authenticated ERP layout, so verify a fresh sync after installing the update.
 
-- The extension **does not collect or store your ERP password or OTP**.
-- It uses only the student's already authenticated ERP session when **Sync Now** is pressed.
-- Attendance data is stored in Chrome's local extension storage on the user's own browser.
-- No attendance data is intentionally sent to an external server by this project.
-- Use **Clear saved attendance** to remove locally cached attendance.
+## Privacy
 
-See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for more information.
+- The extension does not collect or store ERP passwords or OTPs.
+- It uses the already authenticated ERP tab when **Sync Now** is pressed. Requests are to the college ERP only.
+- Attendance snapshots remain in Chrome local extension storage on the user's own browser.
+- No data is sent to the developer or a third-party service.
+- Use **Clear saved attendance** to remove the cached snapshot.
+- Public demo records are fictional and separate from the real extension.
 
-## Compatibility
-
-Designed for the current ABES ERP student attendance page. If ABES changes its ERP page structure or attendance endpoints, a future extension update may be required.
-
-## Release
-
-Download the latest stable build from **Releases**:  
-https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/releases/latest
+See [privacy policy](PRIVACY_POLICY.txt).
 
 ## Disclaimer
 
-This is an **independent student project** and is not an official ABES Engineering College application. ABES ERP and related names/services belong to their respective owners.
-
----
-
-### Developer
-
-**Rajnish Kumar**  
-B.Tech CSE (Data Science)  
-ABES Engineering College
+This project is not officially affiliated with ABES Engineering College. The ERP's official percentage may follow a different calculation method from the lecture-count ratio. It is shown as provided by ERP, without attempting to infer its formula. Follow college rules and consult the official ERP regarding eligibility.

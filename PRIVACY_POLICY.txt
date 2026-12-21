@@ -1,6 +1,6 @@
 ABES Attendance Tracker — Privacy Policy
 
-Last updated: 5 October 2026
+Last updated: 22 December 2026
 
 ABES Attendance Tracker is an independent student project developed by Rajnish Kumar and is not an official ABES Engineering College application.
 
@@ -15,3 +15,5 @@ Sharing: The extension does not sell, transmit, or share attendance information 
 Deletion: Users can use “Clear saved attendance” in the extension or remove the extension to delete locally stored extension data.
 
 Permissions: storage is used for local attendance data; activeTab and scripting are used to read attendance from the active ABES ERP attendance page after the user presses Sync Now; host access is limited to https://erp.abes.ac.in/*.
+
+Public demo: The website demo uses fictional examples only. It does not access the ERP, request credentials, or send attendance data to the developer.
