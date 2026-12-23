@@ -23,8 +23,9 @@ const Dashboard = (() => {
     const table = element('table','hist');
     const head = append(element('tr'),element('th','','Date'),element('th','','Lectures'),element('th','','Status'));
     const body = element('tbody');
-    for(const record of subject.history || []) {
-      append(body,append(element('tr'),element('td','',record.date),element('td','',record.lectures),element('td',String(record.status||'').toUpperCase().startsWith('P')?'good':'bad',record.status)));
+    for(const record of Attendance.normalizeHistory(subject.history)) {
+      const status = Attendance.historyStatus(record.status);
+      append(body,append(element('tr'),element('td','',record.date),element('td','',record.lectures),element('td',status.color,status.label)));
     }
     $('hbody').replaceChildren(append(table,append(element('thead'),head),body));
     $('history').showModal();
@@ -42,6 +43,11 @@ const Dashboard = (() => {
     $('subjectCount').textContent = subjects.length;
     $('last').textContent = next.syncedAt ? new Date(next.syncedAt).toLocaleString([], {month:'short', day:'numeric',hour:'2-digit',minute:'2-digit'}) : 'Not synced';
     $('summaryNote').textContent = summary.official===null ? 'ERP overall percentage is unavailable. The lecture percentage uses present ÷ total.' : 'ERP overall is the official displayed value. Lecture % uses present ÷ total and may differ.';
+    const overallPlan = summary.overallPlan;
+    $('overallPlanner').hidden = overallPlan.kind === 'neutral';
+    $('overallAdvice').className = 'advice '+overallPlan.kind;
+    $('overallAdvice').textContent = overallPlan.text;
+    $('overallBasis').textContent = 'Based on '+summary.present+' present / '+summary.total+' total lectures ('+Attendance.format(summary.lecturePercent,2)+'). The official ERP formula may differ; this is not official eligibility advice.';
     const cards = $('cards');
     cards.replaceChildren();
     subjects.forEach((s,i)=>{
@@ -75,6 +81,7 @@ const Dashboard = (() => {
     for(const id of ['overall','lecturePercent','present','absent','total','subjectCount']) $(id).textContent='—';
     $('last').textContent='Never';$('student').textContent='ERP-connected tracker';
     $('summaryNote').textContent='ERP overall and lecture percentage will appear after syncing.';
+    $('overallPlanner').hidden=true;$('overallAdvice').textContent='';$('overallBasis').textContent='';
     $('cards').replaceChildren();$('warnings').replaceChildren();$('warnings').hidden=true;
   }
   $('close').addEventListener('click',()=>$('history').close());

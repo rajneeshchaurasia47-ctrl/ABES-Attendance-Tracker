@@ -20,7 +20,7 @@
         <div class="demo-buttons"><button id="markPresent" type="button">Attend a class</button><button id="markAbsent" type="button">Miss a class</button></div>
         <span class="history-note" id="demoTip">Choose a subject and see its next-class recommendation update instantly.</span>
       </div>
-      <a class="download" href="downloads/ABES-Attendance-Tracker-v5.2.0.zip" download>Download Chrome extension v5.2.0</a>
+      <a class="download" href="downloads/ABES-Attendance-Tracker-v5.3.0.zip" download>Download Chrome extension v5.3.0</a>
       <a class="secondary" href="https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker">View project source</a>
     </aside>
     <main class="dashboard">
@@ -34,10 +34,15 @@
         <div><span>Subjects</span><b id="subjectCount">—</b></div>
       </section>
       <p id="summaryNote" class="summary-note"></p>
-      <div class="lastrow"><span>Target: <b>75%</b></span><span>Sample updated: <b id="last">Never</b></span></div>
+      <section id="overallPlanner" class="overall-planner" aria-label="Overall attendance planner" hidden>
+      <h2>Overall 75% planner</h2>
+      <div id="overallAdvice" class="advice" role="status"></div>
+      <p id="overallBasis" class="summary-note"></p>
+    </section>
+    <div class="lastrow"><span>Target: <b>75%</b></span><span>Sample updated: <b id="last">Never</b></span></div>
       <div id="warnings" class="warnings" hidden></div>
       <section id="cards" aria-label="Sample subject attendance"></section>
-      <section class="about"><b>ABES Attendance Tracker · v5.2.0</b><span>Developed by Rajnish Kumar</span><small>B.Tech CSE (Data Science) · ABES Engineering College</small></section>
+      <section class="about"><b>ABES Attendance Tracker · v5.3.0</b><span>Developed by Rajnish Kumar</span><small>B.Tech CSE (Data Science) · ABES Engineering College</small></section>
       <p class="privacy">Independent student project. Not an official ABES application. Sample data only.</p>
     </main>
   </div>

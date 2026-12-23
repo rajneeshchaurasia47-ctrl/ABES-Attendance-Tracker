@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.3.0
+
+- Fixed raw ERP HTML in date-wise attendance status; display readable Present/Absent safely as text.
+- Sorted date-wise history newest first, preserving multiple entries per date.
+- Added an overall 75% target planner based on aggregate lecture counts, clearly distinguished from the official ERP percentage.
+- Updated the interactive demo and extension ZIP.
+
 ## v5.2.0
 
 - Fixed exclusion of non-standard subject codes such as HCL Tech. by parsing the attendance table's column structure.

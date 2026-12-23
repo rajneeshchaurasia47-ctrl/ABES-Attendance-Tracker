@@ -1,4 +1,4 @@
-ABES Attendance Tracker v5.2.0
+ABES Attendance Tracker v5.3.0
 Developed by Rajnish Kumar, B.Tech CSE (Data Science), ABES Engineering College
 
 INSTALL / UPDATE
@@ -12,7 +12,9 @@ WHAT'S NEW
 - HCL Tech. and non-standard course codes.
 - Official ERP attendance and lecture percentage are shown separately.
 - Correct aggregate counts, including zero present or absent values.
-- Attendance target planning and subject history (when provided by ERP).
+- Overall and subject-wise 75% planning using actual lecture counts.
+- History shows readable Present/Absent labels with newest dates first.
+- The official ERP percentage may use a different calculation; the planner uses summed lecture counts.
 - Warnings for missing history or unmatched table totals.
 
 PRIVACY

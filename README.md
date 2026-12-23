@@ -2,19 +2,20 @@
 
 A lightweight Chrome/Brave extension for ABES Engineering College students. It reads attendance from the student's own logged-in ERP session. This is an independent student project by **Rajnish Kumar**, B.Tech CSE (Data Science), ABES Engineering College.
 
-## Version 5.2.0
+## Version 5.3.0
 
 - Supports regular course codes and non-standard codes (including HCL Tech.).
 - Separately displays the official ERP overall percentage and the lecture-count percentage (present / total × 100).
 - Shows subject-wise and aggregate present, absent, total, and attendance percentages, including zero counts.
 - Calculates the minimum future classes to attend to reach 75%, or the maximum classes that can be missed while staying at or above 75%.
-- Shows date-wise history when the ERP provides it, preserving multiple lectures on the same date.
+- Shows cleaned Present/Absent labels and sorts date-wise history newest first, retaining multiple entries and lecture counts on the same date.
+- Provides an overall 75% attendance planner using the summed present and total lecture counts. The ERP official percentage is separate and cannot be converted into a reliable skip count without its calculation method.
 - Reports when parsed counts do not reconcile with the ERP total or when history is unavailable.
 - Saves only the latest synced attendance locally. The user can clear it at any time.
 
 ## Install the extension
 
-1. [Download the v5.2.0 installation ZIP](https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/raw/refs/heads/main/downloads/ABES-Attendance-Tracker-v5.2.0.zip).
+1. [Download the v5.3.0 installation ZIP](https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/raw/refs/heads/main/downloads/ABES-Attendance-Tracker-v5.3.0.zip).
 2. Extract the ZIP to a permanent folder.
 3. Open `chrome://extensions` (or `brave://extensions`).
 4. Enable Developer mode and click **Load unpacked**.
@@ -26,7 +27,7 @@ A fresh sync is needed after updating to include courses previously omitted.
 
 ## Interactive demo
 
-The repository also includes a standalone user interface demo (`index.html`, `demo.js`). It uses fictional records, does not contact ERP, and allows you to simulate attending or missing a class. Open the page locally or on GitHub Pages when enabled. The real extension is installed separately.
+The repository also includes a standalone user interface demo (`index.html`, `demo.js`). It uses fictional records, does not contact ERP, and allows you to simulate attending or missing a class. Try the [live interactive demo](https://rajneeshchaurasia47-ctrl.github.io/ABES-Attendance-Tracker/). The real extension is installed separately.
 
 ## Development and verification
 
@@ -36,7 +37,7 @@ No third-party dependencies or backend service are required. The popup uses HTML
 node --test tests/*.test.js
 ```
 
-The tests cover standard and non-standard codes, zero lecture counts, duplicate and malformed rows, unavailable history, reconciliation with ERP totals and the 75% calculator across 11,475 combinations of valid counts. Live results still depend on the authenticated ERP layout, so verify a fresh sync after installing the update.
+The tests cover standard and non-standard codes, zero lecture counts, duplicate and malformed rows, unavailable history, reconciliation with ERP totals history status formatting and chronological order, aggregate planning, and the 75% calculator across 11,475 combinations of valid counts. Live results still depend on the authenticated ERP layout, so verify a fresh sync after installing the update.
 
 ## Privacy
 

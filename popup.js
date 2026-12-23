@@ -17,6 +17,7 @@ $('sync').addEventListener('click',async()=>{
     if(!tab?.url?.startsWith(ATTENDANCE_PATH)) throw new Error('Open My Attendance in ABES ERP first.');
     const [{result}]=await chrome.scripting.executeScript({target:{tabId:tab.id},world:'MAIN',func:scrapeERP});
     if(!result?.subjects?.length) throw new Error(result?.error || 'Attendance rows were not found.');
+    for(const subject of result.subjects) subject.history=Attendance.normalizeHistory(subject.history);
     result.syncedAt=Date.now();
     await chrome.storage.local.set({[STORAGE_KEY]:result});
     Dashboard.render(result);
