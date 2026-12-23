@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.4.0
+
+- Added a separate, clearly conditional ERP overall planner when the reported lecture totals reconcile and a unique adjusted present count matches the displayed ERP percentage.
+- Kept the lecture-only planner and official ERP percentage unchanged.
+- Updated the fictional demo to simulate fixed attendance credits and both planners.
+
 ## v5.3.0
 
 - Fixed raw ERP HTML in date-wise attendance status; display readable Present/Absent safely as text.

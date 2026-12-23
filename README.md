@@ -2,20 +2,20 @@
 
 A lightweight Chrome/Brave extension for ABES Engineering College students. It reads attendance from the student's own logged-in ERP session. This is an independent student project by **Rajnish Kumar**, B.Tech CSE (Data Science), ABES Engineering College.
 
-## Version 5.3.0
+## Version 5.4.0
 
 - Supports regular course codes and non-standard codes (including HCL Tech.).
 - Separately displays the official ERP overall percentage and the lecture-count percentage (present / total × 100).
 - Shows subject-wise and aggregate present, absent, total, and attendance percentages, including zero counts.
 - Calculates the minimum future classes to attend to reach 75%, or the maximum classes that can be missed while staying at or above 75%.
 - Shows cleaned Present/Absent labels and sorts date-wise history newest first, retaining multiple entries and lecture counts on the same date.
-- Provides an overall 75% attendance planner using the summed present and total lecture counts. The ERP official percentage is separate and cannot be converted into a reliable skip count without its calculation method.
+- Provides an overall 75% attendance planner using the summed present and total lecture counts. The ERP official percentage remains separate. An explicitly conditional ERP estimate is now available when verified table totals and a uniquely matching adjusted present count are available.
 - Reports when parsed counts do not reconcile with the ERP total or when history is unavailable.
 - Saves only the latest synced attendance locally. The user can clear it at any time.
 
 ## Install the extension
 
-1. [Download the v5.3.0 installation ZIP](https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/raw/refs/heads/main/downloads/ABES-Attendance-Tracker-v5.3.0.zip).
+1. [Download the v5.4.0 installation ZIP](https://github.com/rajneeshchaurasia47-ctrl/ABES-Attendance-Tracker/raw/refs/heads/main/downloads/ABES-Attendance-Tracker-v5.4.0.zip).
 2. Extract the ZIP to a permanent folder.
 3. Open `chrome://extensions` (or `brave://extensions`).
 4. Enable Developer mode and click **Load unpacked**.
@@ -52,4 +52,4 @@ See [privacy policy](PRIVACY_POLICY.txt).
 
 ## Disclaimer
 
-This project is not officially affiliated with ABES Engineering College. The ERP's official percentage may follow a different calculation method from the lecture-count ratio. It is shown as provided by ERP, without attempting to infer its formula. Follow college rules and consult the official ERP regarding eligibility.
+This project is not officially affiliated with ABES Engineering College. The ERP's official percentage may follow a different calculation method from the lecture-count ratio. The displayed value is unchanged. The ERP planner estimates a unique adjusted numerator using the displayed percentage and verified lecture total; it assumes the same denominator and fixed adjustment. It does not verify the college formula or guarantee eligibility. If the inference is unavailable, no ERP skip count is shown. Follow college rules and consult the official ERP regarding eligibility.

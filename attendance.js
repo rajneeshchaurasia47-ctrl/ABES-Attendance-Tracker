@@ -64,6 +64,29 @@ const Attendance = (() => {
     });
   }
 
+  // Model the displayed ERP percentage as a rounded adjusted-present / total
+  // ratio. Only estimate if the ERP totals reconcile and the integer numerator
+  // is unique. The ERP's actual weighting/exemption policy is not known.
+  function estimateERPPlan(official, counts, reported) {
+    const { total, present, absent } = counts;
+    if (pct(present,total) === null || !isCount(absent) || present+absent!==total)
+      return { available:false, reason:'Valid lecture totals are unavailable.' };
+    if (!reported || reported.total!==total || reported.present!==present || reported.absent!==absent)
+      return { available:false, reason:'ERP table totals could not be verified against the subject counts.' };
+    if (typeof official!=='number' || !Number.isFinite(official) || official<0 || official>100)
+      return { available:false, reason:'Official ERP attendance is unavailable.' };
+    const basisPoints=Math.round(official*100);
+    // [displayed percentage - 0.005, displayed percentage + 0.005)
+    // as an integer interval for effective present, avoiding false precision.
+    if (!Number.isSafeInteger(20001*total)) return {available:false,reason:'Lecture total is too large to estimate reliably.'};
+    const lower=Math.max(0,Math.ceil((2*basisPoints-1)*total/20000));
+    const upper=Math.min(total,Math.floor(((2*basisPoints+1)*total-1)/20000));
+    if (lower!==upper || lower<present)
+      return { available:false, reason:'The displayed ERP percentage does not uniquely match a nonnegative attendance adjustment at this lecture total.' };
+    const effectivePresent=lower, adjustment=effectivePresent-present;
+    return { available:true, effectivePresent, adjustment, plan:plan(total,effectivePresent) };
+  }
+
   function summarize(data) {
     const subjects = Array.isArray(data?.subjects) ? data.subjects : [];
     const counts = subjects.reduce((a, s) => ({
@@ -72,10 +95,10 @@ const Attendance = (() => {
       absent: a.absent + (isCount(s.absent) ? s.absent : 0)
     }), { total: 0, present: 0, absent: 0 });
     const official = typeof data.erpOverall === 'number' && Number.isFinite(data.erpOverall) && data.erpOverall >= 0 && data.erpOverall <= 100 ? data.erpOverall : null;
-    return { ...counts, official, lecturePercent: pct(counts.present, counts.total), overallPlan: plan(counts.total, counts.present) };
+    return { ...counts, official, lecturePercent: pct(counts.present, counts.total), overallPlan: plan(counts.total, counts.present), erpEstimate: estimateERPPlan(official,counts,data.erpTableTotals) };
   }
 
-  return { pct, format, plan, summarize, historyStatus, historyDateKey, normalizeHistory };
+  return { pct, format, plan, summarize, historyStatus, historyDateKey, normalizeHistory, estimateERPPlan };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = Attendance;

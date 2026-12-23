@@ -27,7 +27,8 @@ test('popup renders overall plan, sanitizes cached markup, formats statuses and 
   run(`Dashboard.render({erpOverall:76,subjects:[{name:'Test subject',code:'T01',total:100,present:76,absent:24,history:[{date:'01 Oct 2026',lectures:1,status:"<span style='color: red;'>A</span>"},{date:'08 Dec 2026',lectures:2,status:"<span style='color: blue;'>P</span>"}]}]})`);
   assert.equal(n.overallPlanner.hidden,false);
   assert.match(n.overallAdvice.textContent,/Can miss 1 class/);
-  assert.match(n.overallBasis.textContent,/official ERP formula may differ/);
+  assert.match(n.overallBasis.textContent,/Excludes any ERP adjustments/);
+  assert.match(n.erpAdvice.textContent,/unavailable/);
   n.cards.children[0].children.at(-1).click();
   assert.equal(n.history.open,true);
   const body=n.hbody.children[0].children[1];
@@ -42,9 +43,23 @@ test('web demo updates aggregate planner when simulating attendance',()=>{
   const {nodes:n}=fixture('index.html',true);
   assert.equal(n.total.textContent,'153');
   assert.match(n.overallAdvice.textContent,/Can miss 7 classes/);
+  assert.match(n.erpAdvice.textContent,/Estimated max to miss: 11 lectures/);
   n.markAbsent.click();
   assert.equal(n.total.textContent,'154');
   assert.match(n.overallAdvice.textContent,/Can miss 6 classes/);
+  assert.match(n.erpAdvice.textContent,/Estimated max to miss: 10 lectures/);
   n.sync.click();
   assert.match(n.overallAdvice.textContent,/Can miss 7 classes/);
+});
+
+test('ERP and raw planner visibly differ when a fixed adjustment is inferred',()=>{
+  const {nodes:n,run}=fixture('popup.html');
+  run(`Dashboard.render({erpOverall:77,erpTableTotals:{present:70,absent:30,total:100},subjects:[{code:'TEST',name:'Test course',total:100,present:70,absent:30}]})`);
+  assert.equal(n.erpPlanner.hidden,false);
+  assert.match(n.erpAdvice.textContent,/Estimated max to miss: 2 lectures/);
+  assert.match(n.erpBasis.textContent,/77 \/ 100 \(\+7 credits\)/);
+  assert.match(n.erpBasis.textContent,/This estimate is not official eligibility advice/);
+  assert.match(n.overallAdvice.textContent,/Attend next 20 classes/);
+  run('Dashboard.reset()');
+  assert.equal(n.erpPlanner.hidden,true);
 });

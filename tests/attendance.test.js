@@ -67,3 +67,28 @@ test('history is sorted chronologically, keeps same day entries and lecture coun
   assert.equal(history[0].status,'<span>P</span>');
   assert.equal(A.historyDateKey('31 Feb 2026'),null);
 });
+
+test('ERP estimate uses uniquely inferred adjustment and verified totals, never hard-coded credits',()=>{
+  const a=A.estimateERPPlan(76,{present:70,total:100,absent:30},{present:70,total:100,absent:30});
+  assert.equal(a.available,true);
+  assert.equal(a.effectivePresent,76);
+  assert.equal(a.adjustment,6);
+  assert.equal(a.plan.miss,1);
+  const b=A.estimateERPPlan(77.14,{present:50,total:70,absent:20},{present:50,total:70,absent:20});
+  assert.equal(b.effectivePresent,54);
+  assert.equal(b.adjustment,4);
+  assert.equal(b.plan.miss,2);
+  const c=A.estimateERPPlan(70,{present:60,total:100,absent:40},{present:60,total:100,absent:40});
+  assert.equal(c.plan.attend,20);
+});
+
+test('ERP estimate refuses missing, unreconciled, ambiguous and impossible data',()=>{
+  const counts={total:100,present:70,absent:30};
+  assert.equal(A.estimateERPPlan(null,counts,counts).available,false);
+  assert.equal(A.estimateERPPlan(76,counts,null).available,false);
+  assert.equal(A.estimateERPPlan(76,counts,{...counts,total:101}).available,false);
+  assert.equal(A.estimateERPPlan(76.01,counts,counts).available,false);
+  assert.equal(A.estimateERPPlan(69,counts,counts).available,false);
+  const huge={total:40000,present:28000,absent:12000};
+  assert.equal(A.estimateERPPlan(76,huge,huge).available,false);
+});

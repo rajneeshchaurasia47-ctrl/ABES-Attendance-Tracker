@@ -1,4 +1,4 @@
-ABES Attendance Tracker v5.3.0
+ABES Attendance Tracker v5.4.0
 Developed by Rajnish Kumar, B.Tech CSE (Data Science), ABES Engineering College
 
 INSTALL / UPDATE
@@ -14,7 +14,8 @@ WHAT'S NEW
 - Correct aggregate counts, including zero present or absent values.
 - Overall and subject-wise 75% planning using actual lecture counts.
 - History shows readable Present/Absent labels with newest dates first.
-- The official ERP percentage may use a different calculation; the planner uses summed lecture counts.
+- Separate ERP planner is an estimate only, assuming a same lecture total and fixed inferred credits.
+- The lecture-only planner does not include any adjustments.
 - Warnings for missing history or unmatched table totals.
 
 PRIVACY

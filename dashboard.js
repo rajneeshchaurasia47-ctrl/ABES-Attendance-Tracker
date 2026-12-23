@@ -43,11 +43,24 @@ const Dashboard = (() => {
     $('subjectCount').textContent = subjects.length;
     $('last').textContent = next.syncedAt ? new Date(next.syncedAt).toLocaleString([], {month:'short', day:'numeric',hour:'2-digit',minute:'2-digit'}) : 'Not synced';
     $('summaryNote').textContent = summary.official===null ? 'ERP overall percentage is unavailable. The lecture percentage uses present ÷ total.' : 'ERP overall is the official displayed value. Lecture % uses present ÷ total and may differ.';
+    const estimate=summary.erpEstimate;
+    $('erpPlanner').hidden=false;
+    $('erpAdvice').className='advice '+(estimate.available?estimate.plan.kind:'neutral');
+    if(estimate.available){
+      const ep=estimate.plan;
+      const count=ep.attend>0?ep.attend:ep.miss;
+      const unit=count===1?' lecture':' lectures';
+      $('erpAdvice').textContent=ep.attend>0?'Estimated lectures to attend: '+count: 'Estimated max to miss: '+count+unit;
+      $('erpBasis').textContent='Inferred adjusted present: '+estimate.effectivePresent+' / '+summary.total+' (+'+estimate.adjustment+' credits). Assumes the ERP uses the same total and the adjustment stays fixed. This estimate is not official eligibility advice.';
+    }else{
+      $('erpAdvice').textContent='ERP skip estimate unavailable';
+      $('erpBasis').textContent=estimate.reason+' The ERP calculation method is not confirmed.';
+    }
     const overallPlan = summary.overallPlan;
     $('overallPlanner').hidden = overallPlan.kind === 'neutral';
     $('overallAdvice').className = 'advice '+overallPlan.kind;
     $('overallAdvice').textContent = overallPlan.text;
-    $('overallBasis').textContent = 'Based on '+summary.present+' present / '+summary.total+' total lectures ('+Attendance.format(summary.lecturePercent,2)+'). The official ERP formula may differ; this is not official eligibility advice.';
+    $('overallBasis').textContent = 'Based on '+summary.present+' present / '+summary.total+' total lectures ('+Attendance.format(summary.lecturePercent,2)+'). Excludes any ERP adjustments. Use the ERP estimate separately.';
     const cards = $('cards');
     cards.replaceChildren();
     subjects.forEach((s,i)=>{
@@ -81,6 +94,7 @@ const Dashboard = (() => {
     for(const id of ['overall','lecturePercent','present','absent','total','subjectCount']) $(id).textContent='—';
     $('last').textContent='Never';$('student').textContent='ERP-connected tracker';
     $('summaryNote').textContent='ERP overall and lecture percentage will appear after syncing.';
+    $('erpPlanner').hidden=true;$('erpAdvice').textContent='';$('erpBasis').textContent='';
     $('overallPlanner').hidden=true;$('overallAdvice').textContent='';$('overallBasis').textContent='';
     $('cards').replaceChildren();$('warnings').replaceChildren();$('warnings').hidden=true;
   }
